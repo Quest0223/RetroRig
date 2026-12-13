@@ -100,7 +100,51 @@ class GHOST {
     changerandomdir() {
         let iscolld = false;
         if(
-            map[parseInt(this.x / onebsz)]
-        )
+            map[parseInt(this.y / onebsz)][parseInt(this.x / onebsz)] == 1 ||
+            map[parseInt(this.y / onebsz + 0.9999)][parseInt(this.x / onebsz)] == 1 ||
+            map[parseInt(this.y / onebsz)][parseInt(this.x / onebsz + 0.9999)] == 1 ||
+            map[parseInt(this.y / onebsz + 0.9999)][parseInt(this.x / onebsz + 0.9999)] == 1
+        ) {
+            iscolld = true;
+
+        }
+        return iscolld;
     }
+    chdirifposs() {
+        let tempdir = this.direction;
+        this.direction = this.calcndir(
+            map,
+            parseInt(this.target.x / onebsz),
+            parseInt(this.target.y / onebsz)
+        );
+        if(typeof this.direction == "undefined") {
+            this.direction = tempdir;
+            return;
+        }
+
+        if (
+            this.getmapY() != this.getmapYrs() && this.direction == DIRECTION_LEFT ||
+            this.direction == DIRECTION_RIGHT
+            ) {
+                this.direction = DIRECTION_UP;
+            }
+
+        if (this.getmapX() != this.getmapXrs() && this.direction == DIRECTION_UP) {
+            this.direction = DIRECTION_LEFT;
+        }
+
+        this.movfor();
+        if(this.checkcoll()) {
+            this.movbackw();
+            this.direction = tempdir;
+        } else{
+            this.movbackw();
+        }
+        console.log(this.direction);
+    }
+
+    calcndir(map, destX, destY) {
+        let mp = [];
+    }
+
 }

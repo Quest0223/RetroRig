@@ -154,5 +154,107 @@ let drawscore = () => {
 };
 
 let draw = () => {
-    
-}
+     canvascontext.clrrect(0, 0, canvas.width, canvas.height);
+     crtrect(0, 0, canvas.width, canvas.height, "black");
+     drawwalls();
+     drawfoods();
+     drawgho();
+     pacman.draw();
+     drawscore();
+     drawreli();   
+};
+
+let drawwalls = () => {
+    for(let i = 0; i < map.length; i++) {
+        for(let j = 0; j < map[0].length; j++) {
+            if(map[i][j] == 1) {
+                crtrect(
+                    j * onebsz,
+                    i * onebsz,
+                    onebsz,
+                    onebsz,
+                    "#342dca"
+                );
+
+                if( j > 0 && map[i][j - 1] == 1) {
+                    crtrect(
+                        j * onebsz,
+                        i * onebsz + walloffset,
+                        wallswidth + walloffset,
+                        wallswidth,
+                        wallicolor
+                    );
+                }
+                if( j < map[0].length - 1 && map[i][j + 1] ==1) {
+                    crtrect(
+                        j * onebsz + walloffset,
+                        i * onebsz + walloffset,
+                        wallswidth + walloffset,
+                        wallswidth,
+                        wallicolor
+                    );
+                }
+
+                  if( i < map.length - 1 && map[i + 1][j] ==1) {
+                    crtrect(
+                        j * onebsz + walloffset,
+                        i * onebsz + walloffset,
+                        wallswidth ,
+                        wallswidth + walloffset,
+                        wallicolor
+                    );
+                }
+
+                if(i > 0 && map[i -1][j] == 1) {
+                     crtrect(
+                        j * onebsz + walloffset,
+                        i * onebsz + walloffset,
+                        wallswidth,
+                        wallswidth + walloffset,
+                        wallicolor
+                    );
+                }
+            }
+        }
+    }
+};
+
+let creategh = () => {
+    ghosts = [];
+    for(let i = 0; i < ghcount * 2; i++) {
+        let newghs = new GHOST(
+            9 * onebsz + (i % 2 == 0 ? 0 : 1) * onebsz,
+            10 * onebsz + (i % 2 == 0 ? 0 : 1) * onebsz,
+            onebsz,
+            onebsz,
+            pacman.spd / 2,
+            ghostimgloc[ i % 4].x,
+            ghostimgloc[ i % 4 ].y,
+            124,
+            116,
+            6 + i
+        );
+        ghosts.push(newghs);
+    }
+};
+
+createnewp();
+creategh();
+gloop();
+
+window.addEventListener("keydown", (event) => {
+    let k = event.keyCode;
+    setTimeout(() => {
+        if(k == 37 || k == 65) {
+            pacman.nextdir = DIRECTION_LEFT;
+        } else if (k ==38 || k == 87) {
+            pacman.nextdir = DIRECTION_UP;
+        }
+        else if (k == 39 || k == 68) {
+            pacman.nextdir = DIRECTION_RIGHT;
+
+        }  else if (k == 40 || k == 83){
+           pacman.nextdir = DIRECTION_DOWN;
+        }
+    }, 1);
+});
