@@ -298,6 +298,166 @@ class playp {
     }
 
     input(key) {
-        
+        switch(key) {
+            case LEFT_ARROW:
+                if(!this.futurecoll(-grids, 0, this.rotation)) {
+                    this.addpos(-grids, 0);
+                }
+                break;
+                case RIGHT_ARROW:
+                    if(!this.futurecoll(grids, 0, this.rotation)) {
+                        this.addpos(grids, 0);
+                    }
+                    break;
+                    case UP_ARROW:
+                        let newrotaion = this.rotation + 1;
+                        if(newrotaion > 3) {
+                            newrotaion = 0;
+                        }
+                        if(!this.futurecoll(0, 0, newrotaion)) {
+                            this.rotation = newrotaion;
+                            this.uptpts();
+                        }
+                        break;
+        }
     }
+
+    rotate() {
+        this.rotation += 1;
+        if(this.rotation > 3) {
+            this.rotation = 0;
+        }
+        this.uptpts();
+    }
+
+    show() {
+        for(let i = 0; i < this.pieces.length; i++) {
+            this.pieces[i].show();
+        }
+        for(let i = 0; i < this.nextp.length; i++) {
+            this.pieces[i].show();
+        }
+    }
+
+    commitshape() {
+        for(let i = 0; i < this.pieces.length; i++) {
+            gridp.push(this.pieces[i]);
+
+        }
+        this.resetp();
+        analyzeg();
+    }
+}
+
+class sq{
+    constructor(x, y, type) {
+        this.pos = createv(x, y);
+        this.type = type;
+    }
+
+    show() {
+        strokewg(2);
+        const colordark = '#083721'
+        const colormid = colors[this.type];
+
+        fill(colormid);
+        stroke(25);
+        rect(this.pos.x, this.pos.y, grids - 1, grids - 1);
+
+        nostroke();
+        fill(255);
+        rect(this.pos.x + 6, this.pos.y + 6, 18, 2);
+        rect(this.pos.x + 6, this.pos.y + 6, 2, 16);
+        fill(25);
+        rect(this.pos.x + 6, this.pos.y + 20, 18, 2);
+        rect(this.pos.x + 22, this.pos.y + 6, 2, 16);
+    }
+}
+
+function pseudorandom(previous) {
+    let roll = Math.floor(Math.random() * 8);
+    if(roll === previous || roll === 7) {
+        roll = Math.floor(Math.random() * 7);
+    }
+    return roll;
+}
+
+function analyzeg() {
+    let score = 0;
+    while(chlines()) {
+        score += 100;
+        linesclr += 1;
+        if(linesclr % 10 === 0) {
+            currlvl += 1;
+            if (uptecurr > 2) {
+                uptecurr -= 10;
+            }
+        }
+    }
+    if(score > 100) {
+        score *= 2;
+    }
+    currs += score;
+}
+
+function chlines() {
+    for(let y = 0; y < height; y += grids) {
+        let count = 0;
+        for(let i = 0; i < gridp.length; i++) {
+            if(gridp[i].pos.y === y) {
+                count ++;
+            }
+        }
+        if (count === 10) {
+            gridp = gridp.filter(piece => piece.pos.y !== y);
+
+            for(let i = 0; i < gridp.length; i++) {
+                if(gridp[i].pos.y < y) {
+                    gridp[i].pos.y += grids;
+                }
+            }
+            return true;
+        }
+    }
+    return false;
+}
+
+
+class worker{
+    constructor(y, amt) {
+        this.amtacl = 0;
+        this.amttotal = amt;
+        this.yval = y;
+    }
+
+    work() {
+        if(this.amtacl < this.amttotal) {
+            for(let j = 0; j < gridp.length; j++) {
+                if(gridp[j].pos.y < y) {
+                    gridp[j].pos.y += 5;
+                }
+            }
+            this.amtacl += 5;
+        } else {
+            gridw.shift();
+        }
+    }
+}
+
+
+function rgame() {
+    fallingp = new playp();
+    fallingp.resetp();
+    gridp = [];
+    linef = [];
+    gridw = [];
+    currs = 0;
+    currlvl = 1;
+    linesclr = 0;
+    ticks = 0;
+    uptevery = 15;
+    uptecurr = 15;
+    fallspd = grids * 0.5;
+    pausegame = false;
+    gameover = false;
 }
