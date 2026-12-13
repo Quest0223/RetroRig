@@ -97,4 +97,10 @@ class GHOST {
                 break;
         }
     }
+    changerandomdir() {
+        let iscolld = false;
+        if(
+            map[parseInt(this.x / onebsz)]
+        )
+    }
 }
