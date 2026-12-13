@@ -127,7 +127,177 @@ function draw() {
         gridw[0].work();
     }
 
-    textali
+    textali(CENTER);
+    fill(255);
+    nostroke();
+    textsize(14);
+    text("Controls:\n← ↑ →\n", 75, 155);
+    text("Left and Right:\nmove side to side", 75, 230);
+    text("Up:\nrotate", 75, 280);
+    text("Down:\nfall faster", 75, 330);
+    text("R:\nreset game", 75, 380);
 
 
+    if(gameover) {
+        fill(colordark);
+        textsize(54);
+        textali(CENTER);
+        text("GameOver!!!!", 300, 270);
+
+
+    }
+
+    strokewg(3);
+    stroke('#304550');
+    nofill();
+    rect(0, 0, innerWidth, height);
+
+    
+}
+
+function keypressed() {
+    if(keycode === 82) {
+        rgame();
+    }
+    if(!pausegame) {
+        if(keycode === LEFT_ARROW) {
+            fallingp.input(LEFT_ARROW);
+        } else if (keycode === RIGHT_ARROW) {
+            fallingp.input(RIGHT_ARROW);
+
+        }
+        if(keycode === UP_ARROW) {
+            fallingp.input(UP_ARROW);
+        }
+    }
+}
+
+class playp {
+    constructor() {
+        this.pos = createv(0, 0);
+        this.rotation = 0;
+        this.nextpt = Math.floor(Math.random() * 7);
+        this.nextp = [];
+        this.pt = [];
+        this.pieces = [];
+        this.orientation = [];
+        this.fallen = false;
+
+    }
+
+    nextp() {
+        this.nextpt = pseudorandom(this.pt);
+        this.nextp = [];
+
+        const points = orientp(this.nextpt, 0);
+        let xx = 525, yy = 490;
+
+        if (this.nextpt !== 0 && this.nextpt !== 3 && this.nextpt !== 5) {
+            xx += (grids * 0.5);
+
+        }
+
+        if (this.nextpt == 5) {
+            xx -= (grids * 0.5);
+
+        }
+
+        for(let i = 0; i < 4; i++) {
+            this.nextp.push(new sq(xx + points[i][0] * grids, yy + points[i][1] * grids, this.nextpt));
+        }
+    }
+
+    fall(amt) {
+        if(!this.futurecoll(0, amt, this.rotation)) {
+            this.addpos(0, amt);
+            this.fallen;
+        } else {
+            if (!this.fallen) {
+                pausegame = true;
+                gameover = true;
+
+            } else {
+                this.commitshape();
+            }
+        }
+    }
+
+    resetp() {
+        this.rotation = 0;
+        this.fallen = false;
+        this.pos.x = 330;
+        this.pos.y = -60;
+
+        this.pt = this.nextpt;
+
+        this.nextp();
+        this.newpts();
+    }
+
+    newpts() {
+        const points = orientp(this.pt, this.rotation);
+        this.orientation = points;
+        this.pieces = [];
+
+        for (let i = 0; i < points.length; i++) {
+            this.pieces.push(new sq(this.pos.x + points[i][0] * grids, this.pos.y + points[i][1] * grids, this.pt));
+        }
+    }
+
+    uptpts() {
+        if(this.pieces) {
+            const points = orientp(this.pt, this.rotation);
+            this.orientation = points;
+            for (let i = 0; i < 4; i++) {
+                this.pieces[i].pos.x = this.pos.x + points[i][0] * grids;
+                this.pieces[i].pos.y = this.pos.y + points[i][1] * grids;
+            }
+        }
+    }
+
+    addpos(x, y){
+        this.pos.x += x;
+        this.pos.y += y;
+
+        if(this.pieces){
+            for(let i = 0; i < 4; i++) {
+                this.pieces[i].pos.x += x;
+                this.pieces[i].pos.y += y;
+            }
+        }
+    }
+
+    futurecoll(x, y, rotation) {
+        let  xx, yy, points = 0;
+        if(rotation !== this.rotation) {
+            points = orientp(this.pt, rotation);
+        }
+        for(let i = 0; i < this.pieces.length; i++) {
+            if(points) {
+                xx = this.pos.x + points[i][0] * grids;
+                yy = this.pos.y + points[i][1] * grids;
+            } else {
+                xx =  this.pieces[i].pos.x + x;
+                yy =  this.pieces[i].pos.y + y;
+
+            } 
+            if (xx < gameeleft || xx + grids > gameeright || yy + grids > height) {
+                return true;
+            }
+            for(let j = 0; j < gridp.length; j++) {
+                if(xx === gridp[j].pos.x) {
+                    if(yy >= gridp[j].pos.y && yy < gridp[j].pos.y + gridp) {
+                        return true;
+                    }
+                    if(yy + grids > gridp[j].pos.y && yy + grids <= gridp[j].pos.y + grids) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+
+    input(key) {
+        
+    }
 }
