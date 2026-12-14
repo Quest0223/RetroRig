@@ -261,6 +261,23 @@ document.getElementById("rtsrtbtn").addEventListener("click", startgame);
 document.addEventListener("keydown", function(event) {
 
     if(event.code === "Space" || event.code === "ArrowUp" || event.code === "keyX") {
-        
+        event.preventDefault();
+
+        if(event.repeat) {
+            return;
+        }
+
+        if(!gamestrtd && !gameover) {
+            startgame();
+            movebird()
+        } else {
+            movebird();
+        }
     }
-})
+});
+
+board.addEventListener("pointerdown", function() {
+    movebird();
+});
+
+update();
