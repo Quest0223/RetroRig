@@ -1,0 +1,32 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Flappy Bird</title>
+        <link rel="stylesheet" href="fbird.css">
+        <script src="fbitd.js" defer></script>
+    </head>
+
+    <body>
+        <h1>Flappy Bird</h1>
+        <div class="highscbar">HIGH SCORE: <span id="highsc">0</span></div>
+        <div class="gcont">
+            <canvas id="board" width="360" height="640"></canvas>
+            <div id="strtm" class="menu">
+                <h2>FLAPPY BIRD</h2>
+                <p>READY</p>
+                <button id="stbtn">PLAY</button>
+            </div>
+            <div>
+                <h2>GAME OVER</h2>
+                <p>Score: <span id="fscore">0</span></p>
+                <p>Best: <span id="bstscr">0</span></p>
+                <button id="rtsrtbtn">PLAY AGAIN</button>
+            </div>
+        </div>
+        <p class="inst">
+            SPACE / CLICK / TAP TO FLY
+        </p>
+    </body>
+</html>
